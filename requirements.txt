@@ -1,10 +1,10 @@
 numpy==2.5.5
 scipy==1.18.1
-matplotlib==3.11.2
 pyscf==2.15.0
 openfermion==1.8.1
-cvxpy==1.9.3
-clarabel==0.11.1
-scs==3.3.2
-# PySCF properties extension (not on PyPI):
-#   pip install git+https://github.com/pyscf/properties
+geometric==1.1.1        # only for naph_geom.py (PySCF geometry optimizer)
+cvxpy==1.9.3            # only for v2rdm_bound.py
+clarabel==0.11.1        # only for v2rdm_bound.py
+scs==3.3.2              # only for v2rdm_bound.py
+# PySCF properties extension (not on PyPI); needed only by test_zfs.py and o2_convergence.py
+pyscf-properties @ git+https://github.com/pyscf/properties
