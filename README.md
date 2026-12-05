@@ -52,6 +52,7 @@ chemical accuracy (`results/naph_no_<pool>_chem_state.npy`) are included.
 | `vqe.py` | Dense determinant-space pools (GSD, QEB, sfGSD) and ADAPT-VQE with adjoint gradients |
 | `vqe_sparse.py` | Sparse ADAPT-VQE (string-operator generators, direct-CI Hamiltonian) for naphthalene |
 | `naph_filter_lib.py` | Gaussian filter in a Lanczos basis |
+| `systems.py` | Shared setup of the 12-qubit systems and TMM (references, orbital gauge, active-space Hamiltonian) |
 | `filter_guarantee_lib.py` | Certificate from measured inputs (Temple bound, fidelity bound, filter bound) |
 
 ## Experiments
@@ -59,14 +60,11 @@ chemical accuracy (`results/naph_no_<pool>_chem_state.npy`) are included.
 | Script | What it computes | Output |
 | --- | --- | --- |
 | `test_zfs.py`, `test_zfs2.py`, `test_vqe.py`, `test_sparse.py` | Validation of the ZFS code, operator machinery and sparse ADAPT | printed |
-| `stress_test.py t1 CH2 O2 TMM`, `stress_test.py t3 CH2 NH_stretch O2` | Stress tests of the theory | printed |
 | `run.py <system>` | 12-qubit systems: ROHF, CASCI/CASSCF references, ADAPT-VQE with the three pools | `<system>.json` |
 | `analyze.py` | Summary of the 12-qubit runs | printed |
 | `measure.py`, `measure_full.py`, `shots_seeds.py` | Contamination scan; shot costs (principal axis, full tensor, grouping seeds) | `measure*.json`, `shots_seeds.json` |
 | `cost.py`, `cnot_counts.py` | Parameter counts; CNOT counts of the Pauli-gadget compilation | `cost.json`, `cnot_counts.json` |
 | `o2_convergence.py` | Classical D of O2 versus active space and basis | `o2_convergence.json` |
-| `theory_check.py` | Every inequality of the theory at every ADAPT iterate (12 qubits) | `theory_check.json` |
-| `sec2_stress.py` | Adversarial stress test of the theory on random and model states | `sec2_stress.json` |
 | `naph_geom.py` | UB3LYP/def2-SVP T1 geometry of naphthalene | `naph_T1_geometry.json` |
 | `naph_setup.py`, `naph_setup_no.py` | CAS(10,10) setup in ROHF orbitals and CASSCF natural orbitals | `naph_setup*.npz`, `naph_reference*.json` |
 | `naph_convergence.py` | Active-space and basis convergence of D for naphthalene | `naph_convergence.json` |
@@ -107,7 +105,6 @@ python scripts/test_zfs.py && python scripts/test_zfs2.py && python scripts/test
 for s in CH2 NH NH_stretch O2 TMM; do python scripts/run.py $s; done
 python scripts/measure.py && python scripts/measure_full.py && python scripts/shots_seeds.py
 python scripts/cost.py && python scripts/o2_convergence.py
-python scripts/theory_check.py && python scripts/stress_test.py t1 CH2 O2 TMM && python scripts/stress_test.py t3 CH2 NH_stretch O2
 python scripts/errbar.py small
 python scripts/naph_geom.py && python scripts/naph_setup.py && python scripts/naph_setup_no.py && python scripts/naph_convergence.py
 for p in GSD QEB sfGSD; do python scripts/naph_run.py $p 300 5 rohf; python scripts/naph_run.py $p 300 4 no; done   # hours each
@@ -123,5 +120,5 @@ python scripts/property_filter.py && MU_F=1 python scripts/property_filter.py &&
 python scripts/naph_bounds.py
 python scripts/filter_guarantee.py && python scripts/naph_certificate.py && python scripts/w_bound.py && python scripts/qpe_compare.py
 python scripts/certified_cost.py && python scripts/w_bound_cost.py && python scripts/precision_scaling.py
-python scripts/sec2_stress.py && python scripts/finite_shot.py && python scripts/v2rdm_bound.py
+python scripts/finite_shot.py && python scripts/v2rdm_bound.py
 ```
